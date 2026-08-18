@@ -1,0 +1,46 @@
+name: Bug report
+description: Something isn't working as expected
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: variant
+    attributes:
+      label: Variant
+      description: Which variant are you using?
+      options:
+        - "plugin/ (universal)"
+        - "plugin-cz/ (legacy CZ)"
+        - Not sure
+    validations:
+      required: true
+
+  - type: input
+    id: versions
+    attributes:
+      label: Environment versions
+      description: WordPress, WooCommerce, WPML and WCML versions
+      placeholder: "WP 6.x, WooCommerce 9.x, WPML 4.x, WCML 5.x"
+    validations:
+      required: true
+
+  - type: textarea
+    id: config
+    attributes:
+      label: Your crx_glc_config filter (if customized)
+      description: Only applies to the universal variant. Leave blank if you haven't customized it.
+      render: php
+
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      description: Ideally including the country/IP or browser language involved.
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected vs. actual behavior
+    validations:
+      required: true

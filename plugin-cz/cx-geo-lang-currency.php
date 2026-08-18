@@ -1,3 +1,12 @@
+<?php
+/**
+ * Plugin Name: CX Geo Lang Currency
+ * Description: Automatické přepínání měny podle geolokace IP a jazyka podle jazyka prohlížeče pro WooCommerce + WPML/WCML.
+ * Version: 2.0.1
+ * Author: Matěj Horák (Horabrand)
+ * Author URI: https://www.horakbrand.cz
+ */
+
 defined( 'ABSPATH' ) || exit;
 
 /* ------------------------------------------------------------

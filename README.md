@@ -1,6 +1,14 @@
 # 🌍 WooCommerce Geo Currency
 
-> **CRX Geo Currency** — a WordPress snippet/plugin that switches WooCommerce currency based on visitor geolocation.
+[![Release](https://img.shields.io/github/v/tag/Braska-botmaker/woocommerce-geo-currency?label=release&sort=semver&color=blue)](https://github.com/Braska-botmaker/woocommerce-geo-currency/releases)
+[![CI](https://github.com/Braska-botmaker/woocommerce-geo-currency/actions/workflows/ci.yml/badge.svg)](https://github.com/Braska-botmaker/woocommerce-geo-currency/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/github/license/Braska-botmaker/woocommerce-geo-currency?color=informational)](LICENSE)
+[![Open issues](https://img.shields.io/github/issues/Braska-botmaker/woocommerce-geo-currency)](https://github.com/Braska-botmaker/woocommerce-geo-currency/issues)
+![PHP](https://img.shields.io/badge/PHP-7.4%2B-777bb4?logo=php&logoColor=white)
+![WordPress](https://img.shields.io/badge/WordPress-5.0%2B-21759b?logo=wordpress&logoColor=white)
+![WooCommerce](https://img.shields.io/badge/WooCommerce-required-96588a?logo=woocommerce&logoColor=white)
+
+> **CX Geo Currency** — a WordPress snippet/plugin that switches WooCommerce currency based on visitor geolocation.
 
 Automatically switches **currency by IP geolocation** on WooCommerce stores running [WPML](https://wpml.org/) + [WooCommerce Multilingual (WCML)](https://woocommerce.com/products/woocommerce-multilingual/).
 
@@ -11,7 +19,7 @@ This repository ships **two variants** of the snippet:
 | **Universal** (recommended) | [`plugin/`](plugin/) | English | Currency only — configurable for any country/currency via one filter |
 | **Legacy CZ** | [`plugin-cz/`](plugin-cz/) | Czech | Currency (CZ→CZK / else EUR, hardcoded) **+** language switching (cs·sk→cs / else en, hardcoded) |
 
-If you only need currency switching, use the **universal** variant — it needs no code edits to adapt to a different set of countries/currencies. The legacy CZ variant additionally does browser-language-based language switching and is kept byte-for-byte unchanged for existing installs that depend on it.
+If you only need currency switching, use the **universal** variant — it needs no code edits to adapt to a different set of countries/currencies. The legacy CZ variant additionally does browser-language-based language switching and is kept byte-for-byte unchanged for existing installs that depend on it (aside from one shared critical fix — see [Versioning](#-versioning)).
 
 ---
 
@@ -24,7 +32,10 @@ If you only need currency switching, use the **universal** variant — it needs 
 - [⚙️ How it works — currency](#️-how-it-works--currency)
 - [🗣️ Language switching (legacy CZ variant only)](#️-language-switching-legacy-cz-variant-only)
 - [📐 Code structure](#-code-structure)
+- [🏷️ Versioning](#️-versioning)
 - [💡 Tips & troubleshooting](#-tips--troubleshooting)
+- [🐛 Reporting bugs](#-reporting-bugs)
+- [🤝 Contributing](#-contributing)
 - [👤 Author & credits](#-author--credits)
 - [📄 License](#-license)
 
@@ -59,14 +70,14 @@ Pick **one** variant and **one** delivery method.
 
 #### As a plugin file
 
-1. Upload [`plugin/crx-geo-currency.php`](plugin/crx-geo-currency.php) to `wp-content/plugins/crx-geo-currency/`
-2. WordPress admin → **Plugins** → activate **CRX Geo Currency (Universal)**
+1. Upload [`plugin/cx-geo-currency.php`](plugin/cx-geo-currency.php) to `wp-content/plugins/cx-geo-currency/`
+2. WordPress admin → **Plugins** → activate **CX Geo Currency (Universal)**
 3. Add your configuration (see [below](#️-configuring-the-universal-variant)) to your theme's `functions.php` or a small site-specific plugin
 
 #### Via the Code Snippets plugin
 
 1. WordPress admin → **Code Snippets** → **Import**
-2. Upload [`plugin/crx-geo-currency.code-snippets.json`](plugin/crx-geo-currency.code-snippets.json)
+2. Upload [`plugin/cx-geo-currency.code-snippets.json`](plugin/cx-geo-currency.code-snippets.json)
 3. Activate the imported snippet
 4. Add a second snippet with your `crx_glc_config` filter (see below), scope **Run everywhere**
 
@@ -74,13 +85,13 @@ Pick **one** variant and **one** delivery method.
 
 #### As a plugin file (CZ variant)
 
-1. Upload [`plugin-cz/crx-geo-lang-currency.php`](plugin-cz/crx-geo-lang-currency.php) to `wp-content/plugins/`
-2. WordPress admin → **Plugins** → activate **CRX Geo Lang Currency**
+1. Upload [`plugin-cz/cx-geo-lang-currency.php`](plugin-cz/cx-geo-lang-currency.php) to `wp-content/plugins/`
+2. WordPress admin → **Plugins** → activate **CX Geo Lang Currency**
 
 #### Via the Code Snippets plugin (CZ variant)
 
 1. WordPress admin → **Code Snippets** → **Add New**
-2. Paste the full PHP code from [`plugin-cz/crx-geo-lang-currency.php`](plugin-cz/crx-geo-lang-currency.php) (without the `<?php` tag)
+2. Paste the full PHP code from [`plugin-cz/cx-geo-lang-currency.php`](plugin-cz/cx-geo-lang-currency.php) (without the `<?php` tag)
 3. **Scope:** Run everywhere
 4. Save and activate
 
@@ -90,7 +101,7 @@ Pick **one** variant and **one** delivery method.
 
 ## ⚙️ Configuring the universal variant
 
-Everything is controlled through a single `crx_glc_config` filter — you never need to edit `plugin/crx-geo-currency.php` itself. Add this to your theme's `functions.php`, a site-specific plugin, or a second Code Snippets snippet:
+Everything is controlled through a single `crx_glc_config` filter — you never need to edit `plugin/cx-geo-currency.php` itself. Add this to your theme's `functions.php`, a site-specific plugin, or a second Code Snippets snippet:
 
 ```php
 add_filter( 'crx_glc_config', function ( array $config ): array {
@@ -202,7 +213,7 @@ The **universal** variant in `plugin/` is currency-only. Browser-language-based 
 - On a visitor's first pageview (no `crx_manual_lang` cookie yet), detects the browser language: `cs`/`sk` → Czech, everything else → English, then redirects via the matching `hreflang` link (falling back to a `/cs/`↔`/en/` URL-segment swap)
 - Once a visitor uses the WPML switcher, the chosen language is written to the cookie and detection never runs again
 
-If you need language switching for a different set of languages, either adapt `plugin-cz/crx-geo-lang-currency.php` directly, or ask for it to be added back to the universal variant as a configurable feature.
+If you need language switching for a different set of languages, either adapt `plugin-cz/cx-geo-lang-currency.php` directly, or ask for it to be added back to the universal variant as a configurable feature.
 
 ---
 
@@ -232,6 +243,21 @@ HOOKS
 
 ---
 
+## 🏷️ Versioning
+
+This repository tracks **two separate levels of version number** — that's deliberate, not drift:
+
+| Level | Where | Meaning |
+|---|---|---|
+| **Repo release** | [CHANGELOG.md](CHANGELOG.md), the release badge above, [git tags](https://github.com/Braska-botmaker/woocomerce-geo-currency/tags) | The state of the *whole repository* — both plugins, docs, tooling |
+| **Per-plugin version** | The `Version:` header in each plugin file's docblock | That *specific file's* own version, since `plugin/` and `plugin-cz/` can change independently |
+
+In practice: a repo release can bump without either plugin's code changing (e.g. a docs or CI update), and a plugin's own `Version:` header only moves when that file's contents actually change. [CHANGELOG.md](CHANGELOG.md) always says which plugin(s), if any, were touched by a given repo release — check there if you need to know exactly what shipped.
+
+The `plugin-cz/` variant is intentionally frozen (see the note in [What it does](#-what-it-does)); the last time it changed was the shared critical fix in repo release `3.0.1`.
+
+---
+
 ## 💡 Tips & troubleshooting
 
 - **Testing**: use DevTools to inspect the `wcml_client_currency` and `woocommerce_current_currency` cookies
@@ -244,18 +270,26 @@ HOOKS
 
 ## 🐛 Reporting bugs
 
-Found a bug or unexpected behavior? Open an [issue on GitHub](https://github.com/Braska-botmaker/woocomerce-geo-lang-currency/issues). To make it fixable, please include:
+Found a bug or unexpected behavior? Open an [issue on GitHub](https://github.com/Braska-botmaker/woocomerce-geo-currency/issues) using the bug report template. To make it fixable, please include:
 
 - Which variant you're using (`plugin/` universal or `plugin-cz/` legacy)
 - WordPress, WooCommerce, WPML and WCML versions
 - Your `crx_glc_config` filter, if you've customized it
 - Steps to reproduce (ideally including the country/IP or browser language involved) and what you expected vs. what happened
 
+For security issues, please use [private reporting](SECURITY.md) instead of a public issue.
+
+---
+
+## 🤝 Contributing
+
+Contributions are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md) for how to set up a change, which variant to target, and what CI checks (`php -l` across PHP 7.4–8.3) run on every pull request.
+
 ---
 
 ## 👤 Author & credits
 
-Created and maintained by **Matěj Horák**.
+Created and maintained by **Matěj Horák** ([Horabrand](https://www.horakbrand.cz)) — [@Braska-botmaker](https://github.com/Braska-botmaker) on GitHub.
 
 The original snippet (the [`plugin-cz/`](plugin-cz/) variant) was built for [Crystalex](https://crystalexcz.com). This repository generalizes it into a reusable, universal plugin while keeping that original version intact.
 

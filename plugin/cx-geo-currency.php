@@ -1,10 +1,11 @@
 <?php
 /**
- * Plugin Name: CRX Geo Currency (Universal)
- * Plugin URI: https://github.com/Braska-CX/woocommerce-geo-lang-currency
+ * Plugin Name: CX Geo Currency (Universal)
+ * Plugin URI: https://github.com/Braska-botmaker/woocommerce-geo-currency
  * Description: Switches WooCommerce currency by visitor geolocation, for any WPML + WooCommerce Multilingual (WCML) setup. Every country/currency mapping is configurable via a filter - nothing is hardcoded.
- * Version: 1.0.1
- * Author: Matěj Horák
+ * Version: 1.0.2
+ * Author: Matěj Horák (Horabrand)
+ * Author URI: https://www.horakbrand.cz
  * License: MIT
  * Requires PHP: 7.4
  * Requires Plugins: woocommerce

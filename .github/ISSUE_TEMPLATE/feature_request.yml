@@ -1,0 +1,29 @@
+name: Feature request
+description: Suggest an improvement or a new configuration option
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem does this solve?
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: E.g. a new crx_glc_config key, a new filter/action hook, etc.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: variant
+    attributes:
+      label: Which variant would this apply to?
+      options:
+        - "plugin/ (universal)"
+        - "plugin-cz/ (legacy CZ)"
+        - Both
+    validations:
+      required: true
