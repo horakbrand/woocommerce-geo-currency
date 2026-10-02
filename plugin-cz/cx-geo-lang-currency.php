@@ -2,7 +2,7 @@
 /**
  * Plugin Name: CX Geo Lang Currency
  * Description: Automatické přepínání měny podle geolokace IP a jazyka podle jazyka prohlížeče pro WooCommerce + WPML/WCML.
- * Version: 2.0.1
+ * Version: 2.1.0
  * Author: Matěj Horák (Horabrand)
  * Author URI: https://www.horakbrand.cz
  */
@@ -19,6 +19,13 @@ function crx_geo_target_currency( string $country ): string {
 
 function crx_geo_cookie_ttl(): int {
     return DAY_IN_SECONDS * 30;
+}
+
+function crx_geo_country_cache_ttl(): int {
+    // Jak dlouho věřit jednou zjištěné zemi, než se geolokace zavolá znovu.
+    // Kratší okno = výrazně méně volání WC_Geolocation::geolocate_ip()
+    // (bez lokální MaxMind DB jde o externí HTTP request na každém page loadu).
+    return HOUR_IN_SECONDS * 24;
 }
 
 /* ------------------------------------------------------------
@@ -45,6 +52,15 @@ function crx_is_front_get(): bool {
 function crx_geo_country(): string {
     static $country = null;
     if ( $country !== null ) return $country;
+
+    // Nejdřív zkusit cache (cookie) - ušetří volání WC_Geolocation::geolocate_ip()
+    // (bez lokální MaxMind DB jde o externí HTTP request) na každém page loadu.
+    $cached = crx_get_cookie( 'crx_geo_country' );
+    if ( $cached !== '' ) {
+        $country = strtoupper( $cached );
+        return $country;
+    }
+
     if ( ! class_exists( 'WC_Geolocation' ) ) {
         $country = '';
         return $country;
@@ -94,6 +110,23 @@ function crx_output_js_cookie_helpers(): void {
     })();
     </script>
     <?php
+}
+
+function crx_cache_geo_country_cookie( string $country ): void {
+    if ( $country === '' ) return;
+    $ttl = crx_geo_country_cache_ttl();
+    add_action( 'wp_footer', function() use ( $country, $ttl ) {
+        crx_output_js_cookie_helpers();
+        ?>
+        <script>
+        (function() {
+            if (window.crxGetCookie('crx_geo_country') === '') {
+                window.crxSetCookie('crx_geo_country', <?php echo wp_json_encode( $country ); ?>, <?php echo (int) $ttl; ?>);
+            }
+        })();
+        </script>
+        <?php
+    }, 4 );
 }
 
 function crx_set_wcml_runtime_currency( string $currency ): void {
@@ -159,6 +192,12 @@ add_action( 'wp', function () {
 
     $country = crx_geo_country();
     if ( $country === '' ) return;
+
+    // Zjištěnou zemi si zapamatovat do cookie, ať příští requesty (v rámci TTL)
+    // geolokaci vůbec nevolají.
+    if ( crx_get_cookie( 'crx_geo_country' ) === '' ) {
+        crx_cache_geo_country_cookie( $country );
+    }
 
     $target = crx_geo_target_currency( $country );
 

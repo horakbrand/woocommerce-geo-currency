@@ -19,7 +19,7 @@ This repository ships **two variants** of the snippet:
 | **Universal** (recommended) | [`plugin/`](plugin/) | English | Currency only — configurable for any country/currency via one filter |
 | **Legacy CZ** | [`plugin-cz/`](plugin-cz/) | Czech | Currency (CZ→CZK / else EUR, hardcoded) **+** language switching (cs·sk→cs / else en, hardcoded) |
 
-If you only need currency switching, use the **universal** variant — it needs no code edits to adapt to a different set of countries/currencies. The legacy CZ variant additionally does browser-language-based language switching and is kept byte-for-byte unchanged for existing installs that depend on it (aside from one shared critical fix — see [Versioning](#-versioning)).
+If you only need currency switching, use the **universal** variant — it needs no code edits to adapt to a different set of countries/currencies. The legacy CZ variant additionally does browser-language-based language switching and is kept byte-for-byte unchanged for existing installs that depend on it (aside from one shared critical fix and a country-cookie cache — see [Versioning](#️-versioning)).
 
 ---
 
@@ -213,6 +213,18 @@ The **universal** variant in `plugin/` is currency-only. Browser-language-based 
 - On a visitor's first pageview (no `crx_manual_lang` cookie yet), detects the browser language: `cs`/`sk` → Czech, everything else → English, then redirects via the matching `hreflang` link (falling back to a `/cs/`↔`/en/` URL-segment swap)
 - Once a visitor uses the WPML switcher, the chosen language is written to the cookie and detection never runs again
 
+### 🍪 Country cache (legacy CZ variant only)
+
+Since `plugin-cz/` **2.1.0**, the geolocated country is cached client-side so `WC_Geolocation::geolocate_ip()` — an external HTTP request on every page load when there's no local MaxMind database — runs at most once per visitor per day:
+
+1. `crx_geo_country()` first reads the `crx_geo_country` cookie; only if it's missing does it call `WC_Geolocation::geolocate_ip()`
+2. After a fresh lookup, the `wp` hook schedules `crx_cache_geo_country_cookie()`, which writes the cookie from JS in `wp_footer` (priority 4, before the currency cookies)
+3. The cookie lives for `crx_geo_country_cache_ttl()` — **24 hours** by default — independently of the 30-day `crx_geo_cookie_ttl()` used for the currency and language cookies, so travelling visitors are re-geolocated within a day
+
+To change the window, edit the return value of `crx_geo_country_cache_ttl()` in `plugin-cz/cx-geo-lang-currency.php`. To force a fresh lookup while testing, delete the `crx_geo_country` cookie in DevTools.
+
+> ℹ️ The cookie is set by JS, so the very first request (and any visitor with cookies blocked) still goes through `WC_Geolocation`. Because it's a plain client-side cookie, a visitor can edit it to pick the other currency — the same is already true of the `wcml_client_currency` cookie, so this doesn't change the trust model.
+
 If you need language switching for a different set of languages, either adapt `plugin-cz/cx-geo-lang-currency.php` directly, or ask for it to be added back to the universal variant as a configurable feature.
 
 ---
@@ -254,7 +266,7 @@ This repository tracks **two separate levels of version number** — that's deli
 
 In practice: a repo release can bump without either plugin's code changing (e.g. a docs or CI update), and a plugin's own `Version:` header only moves when that file's contents actually change. [CHANGELOG.md](CHANGELOG.md) always says which plugin(s), if any, were touched by a given repo release — check there if you need to know exactly what shipped.
 
-The `plugin-cz/` variant is intentionally frozen (see the note in [What it does](#-what-it-does)); the last time it changed was the shared critical fix in repo release `3.0.1`.
+The `plugin-cz/` variant is intentionally frozen (see the note in [What it does](#-what-it-does)); its only changes since the original snippet are the shared critical fix in repo release `3.0.1` and the country-cookie cache in plugin version `2.1.0` (see [Country cache](#-country-cache-legacy-cz-variant-only)).
 
 ---
 
@@ -262,7 +274,7 @@ The `plugin-cz/` variant is intentionally frozen (see the note in [What it does]
 
 - **Testing**: use DevTools to inspect the `wcml_client_currency` and `woocommerce_current_currency` cookies
 - **Debugging**: check the browser console and Network tab for JS errors
-- **Performance**: `crx_glc_country()` uses a static cache, so it's cheap even on high-traffic sites
+- **Performance**: `crx_glc_country()` uses a static cache, so geolocation runs at most once per request. The legacy CZ variant additionally caches the country in a `crx_geo_country` cookie for 24 h, so it skips geolocation on most requests entirely (see [Country cache](#-country-cache-legacy-cz-variant-only))
 - **Currency doesn't change**: confirm WooCommerce Multilingual (WCML) is active — the `wcml_client_currency` filter only exists when WCML is loaded
 - **Bots see the shop's default currency on purpose**: that's intentional — the `bot_pattern` filter keeps crawlers on the shop's default currency so cached/indexed content stays consistent. Override it via `crx_glc_config` if it's too broad or too narrow for your traffic
 

@@ -8,6 +8,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Changed
+
+- **`plugin-cz/`: the visitor's country is now cached in a `crx_geo_country` cookie (24 h), bumped to 2.1.0.** Previously `crx_geo_country()` called `WC_Geolocation::geolocate_ip()` on every page load, which without a local MaxMind database means an external HTTP request on every request. Now:
+  - `crx_geo_country()` first reads the `crx_geo_country` cookie and only falls back to `WC_Geolocation::geolocate_ip()` when it's missing.
+  - After a successful lookup, the `wp` hook schedules a new `crx_cache_geo_country_cookie()` helper that writes the cookie via JS in `wp_footer` (priority 4, i.e. before the currency cookies at priority 5).
+  - The cache lifetime comes from a new `crx_geo_country_cache_ttl()` config function (default `HOUR_IN_SECONDS * 24`), deliberately separate from — and much shorter than — the 30-day `crx_geo_cookie_ttl()` for currency/language cookies, so a visitor who travels gets re-geolocated within a day.
+  - Currency mapping, the cart-safe `wcml_client_currency` filter, and language switching are unchanged. `plugin-cz/cx-geo-lang-currency-clone.code-snippets.json` regenerated to match.
+
 ### Fixed
 
 - **`plugin/cx-geo-currency.code-snippets.json` shipped stale, buggy code.** Its embedded `code` field still called `crx_glc_set_wcml_runtime_currency()` directly from `crx_glc_force_geo_currency()` — the exact call the `3.0.1` fix removed because it re-triggers WCML's currency-change handling mid-request and empties the cart. Anyone who installed the universal variant via Code Snippets import (rather than the plugin file) was getting the pre-`3.0.1` behavior. Regenerated the `code` field from the current, fixed `plugin/cx-geo-currency.php` so the two stay in sync.
