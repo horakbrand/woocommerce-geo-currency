@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name: CX Geo Currency (Universal)
- * Plugin URI: https://github.com/Braska-botmaker/woocommerce-geo-currency
+ * Plugin URI: https://github.com/horakbrand/woocommerce-geo-currency
  * Description: Switches WooCommerce currency by visitor geolocation, for any WPML + WooCommerce Multilingual (WCML) setup. Every country/currency mapping is configurable via a filter - nothing is hardcoded.
  * Version: 1.0.2
  * Author: Matěj Horák (Horabrand)

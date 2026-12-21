@@ -1,5 +1,5 @@
 blank_issues_enabled: false
 contact_links:
   - name: Security vulnerability
-    url: https://github.com/Braska-botmaker/woocommerce-geo-currency/security
+    url: https://github.com/horakbrand/woocommerce-geo-currency/security
     about: Please report security issues privately instead of opening a public issue — see SECURITY.md.

@@ -1,9 +1,9 @@
 # 🌍 WooCommerce Geo Currency
 
-[![Release](https://img.shields.io/github/v/tag/Braska-botmaker/woocommerce-geo-currency?label=release&sort=semver&color=blue)](https://github.com/Braska-botmaker/woocommerce-geo-currency/releases)
-[![CI](https://github.com/Braska-botmaker/woocommerce-geo-currency/actions/workflows/ci.yml/badge.svg)](https://github.com/Braska-botmaker/woocommerce-geo-currency/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/github/license/Braska-botmaker/woocommerce-geo-currency?color=informational)](LICENSE)
-[![Open issues](https://img.shields.io/github/issues/Braska-botmaker/woocommerce-geo-currency)](https://github.com/Braska-botmaker/woocommerce-geo-currency/issues)
+[![Release](https://img.shields.io/github/v/tag/horakbrand/woocommerce-geo-currency?label=release&sort=semver&color=blue)](https://github.com/horakbrand/woocommerce-geo-currency/releases)
+[![CI](https://github.com/horakbrand/woocommerce-geo-currency/actions/workflows/ci.yml/badge.svg)](https://github.com/horakbrand/woocommerce-geo-currency/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/github/license/horakbrand/woocommerce-geo-currency?color=informational)](LICENSE)
+[![Open issues](https://img.shields.io/github/issues/horakbrand/woocommerce-geo-currency)](https://github.com/horakbrand/woocommerce-geo-currency/issues)
 ![PHP](https://img.shields.io/badge/PHP-7.4%2B-777bb4?logo=php&logoColor=white)
 ![WordPress](https://img.shields.io/badge/WordPress-5.0%2B-21759b?logo=wordpress&logoColor=white)
 ![WooCommerce](https://img.shields.io/badge/WooCommerce-required-96588a?logo=woocommerce&logoColor=white)
@@ -261,7 +261,7 @@ This repository tracks **two separate levels of version number** — that's deli
 
 | Level | Where | Meaning |
 |---|---|---|
-| **Repo release** | [CHANGELOG.md](CHANGELOG.md), the release badge above, [git tags](https://github.com/Braska-botmaker/woocomerce-geo-currency/tags) | The state of the *whole repository* — both plugins, docs, tooling |
+| **Repo release** | [CHANGELOG.md](CHANGELOG.md), the release badge above, [git tags](https://github.com/horakbrand/woocomerce-geo-currency/tags) | The state of the *whole repository* — both plugins, docs, tooling |
 | **Per-plugin version** | The `Version:` header in each plugin file's docblock | That *specific file's* own version, since `plugin/` and `plugin-cz/` can change independently |
 
 In practice: a repo release can bump without either plugin's code changing (e.g. a docs or CI update), and a plugin's own `Version:` header only moves when that file's contents actually change. [CHANGELOG.md](CHANGELOG.md) always says which plugin(s), if any, were touched by a given repo release — check there if you need to know exactly what shipped.
@@ -282,7 +282,7 @@ The `plugin-cz/` variant is intentionally frozen (see the note in [What it does]
 
 ## 🐛 Reporting bugs
 
-Found a bug or unexpected behavior? Open an [issue on GitHub](https://github.com/Braska-botmaker/woocomerce-geo-currency/issues) using the bug report template. To make it fixable, please include:
+Found a bug or unexpected behavior? Open an [issue on GitHub](https://github.com/horakbrand/woocomerce-geo-currency/issues) using the bug report template. To make it fixable, please include:
 
 - Which variant you're using (`plugin/` universal or `plugin-cz/` legacy)
 - WordPress, WooCommerce, WPML and WCML versions
@@ -301,7 +301,7 @@ Contributions are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md) for how to 
 
 ## 👤 Author & credits
 
-Created and maintained by **Matěj Horák** ([Horabrand](https://www.horakbrand.cz)) — [@Braska-botmaker](https://github.com/Braska-botmaker) on GitHub.
+Created and maintained by **Matěj Horák** ([Horabrand](https://www.horakbrand.cz)) — [@horakbrand](https://github.com/horakbrand) on GitHub.
 
 The original snippet (the [`plugin-cz/`](plugin-cz/) variant) was built for [Crystalex](https://crystalexcz.com). This repository generalizes it into a reusable, universal plugin while keeping that original version intact.
 

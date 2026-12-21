@@ -4,7 +4,7 @@ Thanks for considering a contribution! This is a small, focused repository — t
 
 ## Before you start
 
-- For anything beyond a typo fix, please [open an issue](https://github.com/Braska-botmaker/woocommerce-geo-currency/issues) first to discuss the change. It avoids wasted work if the approach needs adjusting.
+- For anything beyond a typo fix, please [open an issue](https://github.com/horakbrand/woocommerce-geo-currency/issues) first to discuss the change. It avoids wasted work if the approach needs adjusting.
 - Read [README → Code structure](README.md#-code-structure) to see how the universal plugin is organized.
 
 ## Which variant to touch

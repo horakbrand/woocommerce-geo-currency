@@ -30,16 +30,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Changed
 
 - README overhauled: live GitHub badges (release, CI, license, issues) instead of static text, clearer structure.
-- Fixed the `Plugin URI` in `plugin/cx-geo-currency.php`, which pointed at a stale org/repo name (`Braska-CX/woocommerce-geo-lang-currency`); now points at the actual repo, `Braska-botmaker/woocommerce-geo-currency`. Bumped to **1.0.2** (no logic changes).
+- Fixed the `Plugin URI` in `plugin/cx-geo-currency.php`, which pointed at a stale org/repo name (`Braska-CX/woocommerce-geo-lang-currency`); now points at the actual repo, `horakbrand/woocommerce-geo-currency`. Bumped to **1.0.2** (no logic changes).
 - Renamed the `Plugin Name` in both plugin headers (and everywhere it's echoed in README.md / `plugin/cx-geo-currency.code-snippets.json`) from **CRX** Geo Currency / Geo Lang Currency to **CX** Geo Currency / Geo Lang Currency. Purely a display-name correction — the internal `crx_glc_*`/`crx_geo_*` function and filter names are unchanged, so no existing `crx_glc_config` customization breaks.
 - Fixed the same stale repo name in this changelog's issue #1 link.
-- Standardized author metadata across both plugin headers and the README to **Matěj Horák (Horabrand)**, [horakbrand.cz](https://www.horakbrand.cz), [@Braska-botmaker](https://github.com/Braska-botmaker) — `plugin-cz/`'s header previously just said `Author: CRX`.
+- Standardized author metadata across both plugin headers and the README to **Matěj Horák (Horabrand)**, [horakbrand.cz](https://www.horakbrand.cz), [@horakbrand](https://github.com/horakbrand) — `plugin-cz/`'s header previously just said `Author: CRX`.
 
 ## [3.0.1] - Universal plugin + legacy CZ plugin
 
 ### Fixed
 
-- **Critical: added products were immediately removed from the cart.** The `add_action('wp', ...)` safety-net hook ran on every frontend request, including `wc-ajax=add_to_cart` (WooCommerce defines `DOING_AJAX` for these too, but the hook never checked for it). It called WCML's `set_client_currency()` a second time in the middle of the add-to-cart request; WCML treats that as a currency change and empties the cart to avoid mixing prices from different currencies — deleting the item that had just been added. Fixed in both `plugin/cx-geo-currency.php` (v1.0.1) and `plugin-cz/cx-geo-lang-currency.php` (v2.0.1) by skipping the hook entirely on `wp_doing_ajax()`. The primary fix (the `wcml_client_currency` filter) already sets the currency correctly during `init`, before the cart is touched, so nothing is lost by skipping the safety net on AJAX requests. See [issue #1](https://github.com/Braska-botmaker/woocommerce-geo-currency/issues/1).
+- **Critical: added products were immediately removed from the cart.** The `add_action('wp', ...)` safety-net hook ran on every frontend request, including `wc-ajax=add_to_cart` (WooCommerce defines `DOING_AJAX` for these too, but the hook never checked for it). It called WCML's `set_client_currency()` a second time in the middle of the add-to-cart request; WCML treats that as a currency change and empties the cart to avoid mixing prices from different currencies — deleting the item that had just been added. Fixed in both `plugin/cx-geo-currency.php` (v1.0.1) and `plugin-cz/cx-geo-lang-currency.php` (v2.0.1) by skipping the hook entirely on `wp_doing_ajax()`. The primary fix (the `wcml_client_currency` filter) already sets the currency correctly during `init`, before the cart is touched, so nothing is lost by skipping the safety net on AJAX requests. See [issue #1](https://github.com/horakbrand/woocommerce-geo-currency/issues/1).
 
 ### Changed
 

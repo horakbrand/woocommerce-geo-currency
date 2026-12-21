@@ -15,7 +15,7 @@ Please **do not** open a public issue for security vulnerabilities.
 
 Instead, use GitHub's private reporting:
 
-1. Go to the [Security tab](https://github.com/Braska-botmaker/woocommerce-geo-currency/security) of this repository
+1. Go to the [Security tab](https://github.com/horakbrand/woocommerce-geo-currency/security) of this repository
 2. Click **"Report a vulnerability"**
 
 You should get an initial response within a few days. If the issue is confirmed, a fix will be released and credited to you (unless you'd prefer to stay anonymous).
